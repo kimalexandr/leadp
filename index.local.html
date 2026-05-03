@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lead DMP Platform - Local Demo</title>
+    <link rel="stylesheet" href="public/styles.css">
+</head>
+<body>
+<main class="container">
+    <h1>Lead DMP Platform (Local Demo)</h1>
+    <p class="lead">
+        Локальная версия без PHP: работает прямо из файла, хранит данные в браузере (localStorage).
+    </p>
+
+    <div class="stats">
+        <div class="stat-box"><span>Сайтов</span><strong id="statSites">0</strong></div>
+        <div class="stat-box"><span>Лидов</span><strong id="statLeads">0</strong></div>
+    </div>
+
+    <section class="card">
+        <h2>1) Добавить сайты</h2>
+        <form id="sitesForm">
+            <textarea id="sitesInput" rows="4" placeholder="Пример: hangar-a.ru, https://hangar-b.ru"></textarea>
+            <button type="submit">Сохранить сайты</button>
+        </form>
+    </section>
+
+    <section class="card">
+        <h2>2) Локальный сбор (демо)</h2>
+        <div class="row">
+            <button id="collectBtn" type="button">Сгенерировать лиды по сайтам</button>
+            <button id="refreshBtn" type="button" class="secondary">Обновить</button>
+            <button id="clearBtn" type="button" class="secondary">Очистить все</button>
+        </div>
+        <div id="sitesList" class="sites-list"></div>
+        <p class="hint">Важно: в режиме local demo реальные сайты не парсятся (ограничения браузера/CORS), здесь только визуальная проверка интерфейса.</p>
+    </section>
+
+    <section class="card">
+        <h2>3) Экспорт</h2>
+        <div class="row">
+            <button id="downloadBtn" type="button">Скачать CSV</button>
+        </div>
+    </section>
+
+    <p id="status" class="status"></p>
+
+    <section class="card">
+        <h2>Лиды</h2>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                <tr>
+                    <th>Имя</th>
+                    <th>Телефон</th>
+                    <th>Email</th>
+                    <th>Компания</th>
+                    <th>Источник</th>
+                    <th>Дата</th>
+                </tr>
+                </thead>
+                <tbody id="leadsBody">
+                <tr><td colspan="6">Пока нет данных</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
+<script src="public/local-demo.js"></script>
+</body>
+</html>
